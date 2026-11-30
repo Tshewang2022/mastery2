@@ -6,11 +6,11 @@ import (
 )
 
 type stacks struct {
-	items *[]int
+	items []int
 }
 
 type queues struct {
-	items *[]int
+	items []int
 }
 
 // at very basic level computer programming is just
@@ -156,5 +156,72 @@ func (root *HeadNode) deleteAtParticularPosition(pos int) bool {
 	return true
 
 	// tail node
+
+}
+
+// implementing stack ad queue
+
+// two leetcode problem every day from now on and rest working on the projects
+// stack operation => crud operation
+// queue operation => crud operation
+// all the operations that we have in on the data structure we already had or trying to build that data
+
+// structure
+func (s *stacks) push(n int) {
+	s.items = append(s.items, n)
+}
+
+func (s *stacks) pop() (bool, int) {
+	// pop from the top
+	if s == nil {
+		return false, 0
+	}
+
+	top := len(s.items) - 1
+	s.items = s.items[:len(s.items)-1]
+	return true, top
+}
+
+func (s *stacks) peek() (bool, int) {
+	if s == nil {
+		return false, 0
+	}
+	top := s.items[len(s.items)-1]
+	return true, top
+}
+
+// how can we perform the update operations;
+func (s *stacks) updateTop(n int) bool {
+	if s == nil {
+		return false // cannot be updated
+	}
+
+	// simple logic but missed out
+	s.items[len(s.items)-1] = n
+	return true
+
+}
+
+// queue function=> crud operations
+// queue, dequeue, size, isempty, rare, and back
+func (q *queues) enqueue(n int) {
+	//
+	q.items = append(q.items, n)
+}
+
+func (q *queues) isempty() bool {
+
+	return len(q.items) == 0
+
+}
+
+func (q *queues) dequeue() bool {
+	if q.isempty() {
+		return false
+	}
+
+	q.items = q.items[1:]
+
+	return true
 
 }
