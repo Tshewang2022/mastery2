@@ -1016,3 +1016,87 @@ func (tree *newTree) deleteNode(pos int) bool {
 	return true
 
 }
+
+// weak point right now, getting mixed up the if and for loop, very basic mistakes
+// weak at handling the edge cases;
+
+// now lets got to the binary tree;
+// then will come recursions;
+// then will come, hash table, maps, and graphs;
+
+// single linked list
+
+type singleLinkList struct {
+	Val  int
+	Next *singleLinkList
+}
+
+func (sl *singleLinkList) createSingleNode(val int) *singleLinkList {
+	newNode := &singleLinkList{Val: val}
+
+	if sl == nil {
+		return newNode
+	}
+
+	// if head node is not empty or nil
+	curr := sl
+
+	for curr.Next != nil {
+		curr = curr.Next
+	}
+
+	curr.Next = newNode
+	return sl
+
+}
+
+func (sl *singleLinkList) updateSingleLinkedNode(pos int, val int) *singleLinkList {
+
+	if sl == nil || pos < 0 {
+		return nil // so its telling, the tree itself is empty
+	}
+
+	curr := sl
+	index := 0
+
+	for curr.Next != nil && index < pos {
+		curr = curr.Next
+		index++
+	}
+	// i dont understand this edge cases
+	if curr == nil {
+		return nil
+	}
+
+	curr.Val = val
+
+	return sl
+
+}
+
+func (sl *singleLinkList) deleteSingleLinkedNode(pos int) *singleLinkList {
+
+	// can be first node;
+	// middle node;
+	// last node;
+
+	if sl == nil && pos < 0 {
+		return nil
+	}
+
+	curr := sl
+	index := 0
+	// head case
+
+	// middle case;
+	for curr.Next != nil && index < pos {
+		curr = curr.Next
+		index++
+	}
+
+	// need different method of knowing how to devise algorithm;
+	// and i am getting hanged of it, and pretty much enjoying it;
+
+	// tail cases
+
+}
