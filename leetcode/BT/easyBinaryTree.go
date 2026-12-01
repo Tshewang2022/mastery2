@@ -1088,8 +1088,8 @@ func (sl *singleLinkList) deleteSingleLinkedNode(pos int) *singleLinkList {
 	index := 0
 	// head case
 
-	// middle case;
-	for curr.Next != nil && index < pos {
+	// middle case; trick in this case is this one
+	for curr.Next != nil && index < pos-1 {
 		curr = curr.Next
 		index++
 	}
@@ -1097,6 +1097,8 @@ func (sl *singleLinkList) deleteSingleLinkedNode(pos int) *singleLinkList {
 	// need different method of knowing how to devise algorithm;
 	// and i am getting hanged of it, and pretty much enjoying it;
 
+	curr.Next = curr.Next.Next
+	return sl
 	// tail cases
 
 }
