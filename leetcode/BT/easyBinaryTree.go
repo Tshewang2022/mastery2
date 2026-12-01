@@ -910,3 +910,109 @@ func isUnivalTree(root *TreeNode) bool {
 
 	return preorder(root)
 }
+
+// when on the tree, reading is very important(in short, traversing the tree)
+// be it any data, that is the most important concept, if you dont know
+// what you are reading, you cannot devise the any alogrithm and concepts
+// you have in the head;
+
+// how to read the tree
+
+type newTree struct {
+	Val         int
+	LeftBranch  *newTree
+	RightBranch *newTree
+}
+
+// so how can we travers this tree;
+// how can we connect another tree t this
+// how can we update this tree
+// how can we delete this tree
+// this are the very basic questions, that we need to ask to build the foundations
+
+// operations that we can do on this tree
+// create
+
+// there is gap in understanding this concepts;
+// its a double linked list
+func (t *newTree) doubleLinkedList(val int) *newTree {
+	// create a new tree
+	tree := &newTree{Val: val}
+
+	if t == nil {
+		return tree
+	}
+
+	// if tree is not nil, which means it has already had a branch;
+	curr := t
+
+	// this where i always forget, very weak in loop structure
+	for curr.RightBranch != nil {
+		curr = curr.RightBranch
+	}
+
+	// so as soon it hits the tail node;
+	curr.RightBranch = tree
+	tree.LeftBranch = curr
+
+	return t
+
+}
+
+// update operation in double linked list
+
+func (t *newTree) updateDoubleLinkedList(val int, pos int) bool {
+	// we cannot define the len of the linked list, because its not structure in the slices or arrays
+
+	if pos < 0 || t == nil {
+		return false
+	}
+
+	// if the position not in middle
+	curr := t
+	index := 0
+
+	for curr.RightBranch != nil && index < pos {
+		curr = curr.RightBranch
+		index++
+	}
+
+	if curr == nil {
+		return false
+	}
+
+	curr.Val = val
+
+	return true
+}
+
+// delete operations in linked list
+
+func (tree *newTree) deleteNode(pos int) bool {
+
+	// need to have two pointer variable for this
+	if pos <= 0 || tree == nil {
+		return false // cannnot delete an empty tree
+	}
+
+	curr := tree
+	index := 0
+
+	for curr.RightBranch != nil && index < pos {
+		curr = curr.RightBranch
+		index++
+	}
+
+	if curr == nil {
+		return false
+	}
+	prev := curr.LeftBranch
+	next := curr.RightBranch
+
+	prev.RightBranch = next
+	if next != nil {
+		next.LeftBranch = prev
+	}
+	return true
+
+}
