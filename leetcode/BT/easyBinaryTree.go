@@ -1102,3 +1102,112 @@ func (sl *singleLinkList) deleteSingleLinkedNode(pos int) *singleLinkList {
 	// tail cases
 
 }
+
+// okay now comes tree traversal methods
+// and operations on tree methods; will be using loop for now, instead of the recursions;
+// so the tree traveral is just the double linked list, if i am not wrong
+// with the set of conditions
+
+type newBStree struct {
+	Val   int
+	Left  *newBStree
+	Right *newBStree
+}
+
+// how can we perform the operations here; right now no recursions
+
+// create new binary tree;
+func (bst *newBStree) createBStree(val int) *newBStree {
+	// binary tree is something that it has two child node atleast;
+	// not a binary search tree;
+	newTree := &newBStree{Val: val}
+	if bst == nil {
+		return newTree
+	}
+
+	// the tree has already the node; how would it go;
+	// so this depends on the traversal methods;
+
+	// here is my approach, insert the newnode, at where the child node nil comes first
+	// so now how we would read the node;
+	// so now we have to use queue data structure
+
+	curr := bst
+
+	for curr.Left != nil {
+		curr = curr.Left
+	}
+
+	curr.Left = newTree
+
+	return bst
+
+}
+
+func (bst *newBStree) createWithQueue(val int) *newBStree {
+
+	// very simple concepts;
+
+	// its all about managing the state of the function;
+	// very simple but very powerful concepts;
+	newTree := &newBStree{Val: val}
+
+	if bst == nil {
+		return newTree
+	}
+
+	// will be going as the level order traversal using the queue
+
+	queue := []*newBStree{bst} // there should be a match between what you are going to store
+	// and what is getting stored; simple concepts, but forgets all the time;
+	for len(queue) > 0 {
+		// take out the value;
+		curr := queue[0]
+		queue = queue[1:]
+		// search for left nil tree
+		if curr.Left == nil {
+			curr.Left = newTree
+		}
+
+		queue = append(queue, curr.Left)
+		// search for right nil tree
+
+		if curr.Right == nil {
+			curr.Right = newTree
+		}
+		queue = append(queue, curr.Right)
+
+		// which ever found first, will inserted there;
+		// very simple concepts
+	}
+	return bst
+
+}
+
+func (bst *newBStree) deleteNode(val int) *newBStree {
+	// if given val has the value of node equal, then delete the node and return the tree;
+
+	if bst == nil {
+		return nil
+	}
+
+	queue := []*newBStree{bst}
+
+	for len(queue) > 0 {
+		curr := queue[0]
+		queue = queue[1:]
+		if curr.Left.Val == val {
+			// delete this node, but will be much more complicated, and will end up
+			// deleting entire sub tree, if not careful
+		}
+
+		if curr.Right.Val == val {
+
+		}
+
+		queue = append(queue)
+	}
+
+	return bst
+
+}
