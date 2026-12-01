@@ -121,3 +121,6 @@ func recoverTree(root *TreeNode) {
 	// changing its structure
 
 }
+
+// two leetcode every day from now on;
+
