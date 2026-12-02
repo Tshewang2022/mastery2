@@ -1184,30 +1184,137 @@ func (bst *newBStree) createWithQueue(val int) *newBStree {
 
 }
 
-func (bst *newBStree) deleteNode(val int) *newBStree {
-	// if given val has the value of node equal, then delete the node and return the tree;
+// wrong implementation;
+// func (bst *newBStree) deleteNode(target int) *newBStree {
+// 	// if given val has the value of node equal, then delete the node and return the tree;
 
+// 	if bst == nil {
+// 		return nil
+// 	}
+
+// 	queue := []*newBStree{bst}
+
+// 	for len(queue) > 0 {
+// 		curr := queue[0]
+// 		queue = queue[1:]
+// 		if curr.Left.Val == val {
+// 			// delete this node, but will be much more complicated, and will end up
+// 			for curr.Right != nil {
+// 				curr = curr.Right
+// 			}
+// 			curr.Left.Val = curr.Right.Val
+// 		}
+
+// 		if curr.Right.Val == val {
+// 			for curr.Right != nil {
+// 				curr = curr.Right
+// 			}
+// 			// state getting mixed up
+// 			curr.Right.Val = curr.Right.Val
+
+// 		}
+
+// 		queue = append(queue)
+// 	}
+
+// 	return bst
+
+// }
+
+// did not got this logic, hope it will catches up to me, as i run forward
+func (bst *newBStree) deleteNode(target int) *newBStree {
 	if bst == nil {
 		return nil
 	}
 
-	queue := []*newBStree{bst}
-
-	for len(queue) > 0 {
-		curr := queue[0]
-		queue = queue[1:]
-		if curr.Left.Val == val {
-			// delete this node, but will be much more complicated, and will end up
-			// deleting entire sub tree, if not careful
+	// if tree only has one node, and it matches the target
+	// edge cases;
+	if bst.Left == nil && bst.Right == nil {
+		if bst.Val == target {
+			return nil
 		}
 
-		if curr.Right.Val == val {
-
-		}
-
-		queue = append(queue)
+		return bst
 	}
 
+	queue := []*newBStree{bst}
+	var curr *newBStree
+	var targetNode *newBStree
+
+	for len(queue) > 0 {
+		curr = queue[0]
+		queue = queue[1:]
+
+		if curr.Val == target {
+			targetNode = curr
+		}
+
+		if curr.Left != nil {
+			queue = append(queue, curr.Left)
+		}
+		if curr.Right != nil {
+			queue = append(queue, curr.Right)
+		}
+
+	}
+
+	if targetNode == nil {
+		return bst
+	}
+
+	targetNode.Val = curr.Val
+
+	queue2 := []*newBStree{bst}
+	for len(queue2) > 0 {
+		currNode := queue2[0]
+
+		queue2 = queue2[1:]
+
+		if currNode.Left != nil {
+			if currNode == curr {
+				currNode.Left = nil
+
+			}
+			queue2 = append(queue2, currNode.Left)
+		}
+
+		if currNode.Right != nil {
+			if currNode == curr {
+				currNode.Right = nil
+			}
+			queue2 = append(queue2, curr.Right)
+		}
+	}
 	return bst
 
+}
+
+func (bst *newBStree) updateNode(target int, val int) *newBStree {
+	// find the tree with the target, then if found replace with the val in a unqiue tree
+	if bst == nil {
+		return nil // that means no tree
+	}
+
+	queue := []*newBStree{bst}
+
+	// will be searching by level order
+	for len(queue) > 0 {
+		currNode := queue[0]
+		queue = queue[1:]
+
+		if currNode.Val == target {
+			// do something here
+			currNode.Val = val
+			return bst
+
+		}
+
+		if currNode.Left != nil {
+			queue = append(queue, currNode.Left)
+		}
+		if currNode.Right != nil {
+			queue = append(queue, currNode.Right)
+		}
+	}
+	return bst
 }
