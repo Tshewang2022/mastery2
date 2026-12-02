@@ -1318,3 +1318,111 @@ func (bst *newBStree) updateNode(target int, val int) *newBStree {
 	}
 	return bst
 }
+
+// how can we read this node, reading the node will be using the traversal methods
+
+// for now lets forget the recursion method , will be using the loop instead;
+func (bst *newBStree) preorderTraversal() *newBStree {
+	// here will be using the stack
+	// root // left // right
+	if bst == nil {
+		return nil
+	}
+	stack := []*newBStree{bst}
+
+	if len(stack) > 0 {
+		curr := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+
+		// 2. Process Root
+		fmt.Print(curr.Val, " ")
+
+		// 3. Push Right FIRST so Left is popped first
+		if curr.Right != nil {
+			stack = append(stack, curr.Right)
+		}
+		if curr.Left != nil {
+			stack = append(stack, curr.Left)
+		}
+	}
+
+	return bst
+}
+
+func (bst *newBStree) inorderTraversal() *newBStree {
+	// left // root // right
+	if bst == nil {
+		return nil
+	}
+
+	// if is like yes or no, does not give much more than that, maybe we can say its uncle of bool
+	stack := []*newBStree{bst}
+
+	for len(stack) > 0 {
+		currNode := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+		if currNode.Left != nil {
+			stack = append(stack, currNode.Left)
+		}
+		fmt.Print(currNode.Val, "")
+
+		if currNode.Right != nil {
+			stack = append(stack, currNode.Right)
+		}
+	}
+	return bst
+
+}
+
+func (bst *newBStree) postorderTraversal() *newBStree {
+	// left // right // root
+	if bst == nil {
+		return nil
+	}
+
+	stack := []*newBStree{bst}
+
+	for len(stack) > 0 {
+		currNode := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+
+		if currNode.Left != nil {
+			stack = append(stack, currNode.Left)
+		}
+		if currNode.Right != nil {
+			stack = append(stack, currNode.Right)
+		}
+		fmt.Println(currNode.Val, "")
+	}
+	return bst
+
+}
+
+// queue and stack only deeps on where you are poping the element from;
+
+func (bst *newBStree) levelorderTraversal() *newBStree {
+	// here will be using the queue
+	if bst == nil {
+		return nil
+	}
+
+	queue := []*newBStree{bst}
+
+	for len(queue) > 0 {
+		currNode := queue[0]
+		queue = queue[1:]
+
+		fmt.Print(currNode.Val)
+		if currNode.Left != nil {
+			queue = append(queue, currNode.Left)
+		}
+		if currNode.Right != nil {
+			queue = append(queue, currNode.Right)
+		}
+	}
+	return bst
+
+}
+
+// that is fun and interesting things to implement in go;
+// next wanted to solve some problems in hash table, map, and graph;
