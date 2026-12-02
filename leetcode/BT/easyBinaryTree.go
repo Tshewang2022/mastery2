@@ -1117,11 +1117,11 @@ type newBStree struct {
 // how can we perform the operations here; right now no recursions
 
 // create new binary tree;
-func (bst *newBStree) createBStree(val int) *newBStree {
+func (bt *newBStree) createBStree(val int) *newBStree {
 	// binary tree is something that it has two child node atleast;
 	// not a binary search tree;
 	newTree := &newBStree{Val: val}
-	if bst == nil {
+	if bt == nil {
 		return newTree
 	}
 
@@ -1132,7 +1132,7 @@ func (bst *newBStree) createBStree(val int) *newBStree {
 	// so now how we would read the node;
 	// so now we have to use queue data structure
 
-	curr := bst
+	curr := bt
 
 	for curr.Left != nil {
 		curr = curr.Left
@@ -1140,11 +1140,11 @@ func (bst *newBStree) createBStree(val int) *newBStree {
 
 	curr.Left = newTree
 
-	return bst
+	return bt
 
 }
 
-func (bst *newBStree) createWithQueue(val int) *newBStree {
+func (bt *newBStree) createWithQueue(val int) *newBStree {
 
 	// very simple concepts;
 
@@ -1152,13 +1152,13 @@ func (bst *newBStree) createWithQueue(val int) *newBStree {
 	// very simple but very powerful concepts;
 	newTree := &newBStree{Val: val}
 
-	if bst == nil {
+	if bt == nil {
 		return newTree
 	}
 
 	// will be going as the level order traversal using the queue
 
-	queue := []*newBStree{bst} // there should be a match between what you are going to store
+	queue := []*newBStree{bt} // there should be a match between what you are going to store
 	// and what is getting stored; simple concepts, but forgets all the time;
 	for len(queue) > 0 {
 		// take out the value;
@@ -1180,7 +1180,7 @@ func (bst *newBStree) createWithQueue(val int) *newBStree {
 		// which ever found first, will inserted there;
 		// very simple concepts
 	}
-	return bst
+	return bt
 
 }
 
@@ -1222,22 +1222,22 @@ func (bst *newBStree) createWithQueue(val int) *newBStree {
 // }
 
 // did not got this logic, hope it will catches up to me, as i run forward
-func (bst *newBStree) deleteNode(target int) *newBStree {
-	if bst == nil {
+func (bt *newBStree) deleteNode(target int) *newBStree {
+	if bt == nil {
 		return nil
 	}
 
 	// if tree only has one node, and it matches the target
 	// edge cases;
-	if bst.Left == nil && bst.Right == nil {
-		if bst.Val == target {
+	if bt.Left == nil && bt.Right == nil {
+		if bt.Val == target {
 			return nil
 		}
 
-		return bst
+		return bt
 	}
 
-	queue := []*newBStree{bst}
+	queue := []*newBStree{bt}
 	var curr *newBStree
 	var targetNode *newBStree
 
@@ -1259,12 +1259,12 @@ func (bst *newBStree) deleteNode(target int) *newBStree {
 	}
 
 	if targetNode == nil {
-		return bst
+		return bt
 	}
 
 	targetNode.Val = curr.Val
 
-	queue2 := []*newBStree{bst}
+	queue2 := []*newBStree{bt}
 	for len(queue2) > 0 {
 		currNode := queue2[0]
 
@@ -1285,17 +1285,17 @@ func (bst *newBStree) deleteNode(target int) *newBStree {
 			queue2 = append(queue2, curr.Right)
 		}
 	}
-	return bst
+	return bt
 
 }
 
-func (bst *newBStree) updateNode(target int, val int) *newBStree {
+func (bt *newBStree) updateNode(target int, val int) *newBStree {
 	// find the tree with the target, then if found replace with the val in a unqiue tree
-	if bst == nil {
+	if bt == nil {
 		return nil // that means no tree
 	}
 
-	queue := []*newBStree{bst}
+	queue := []*newBStree{bt}
 
 	// will be searching by level order
 	for len(queue) > 0 {
@@ -1305,7 +1305,7 @@ func (bst *newBStree) updateNode(target int, val int) *newBStree {
 		if currNode.Val == target {
 			// do something here
 			currNode.Val = val
-			return bst
+			return bt
 
 		}
 
@@ -1316,19 +1316,19 @@ func (bst *newBStree) updateNode(target int, val int) *newBStree {
 			queue = append(queue, currNode.Right)
 		}
 	}
-	return bst
+	return bt
 }
 
 // how can we read this node, reading the node will be using the traversal methods
 
 // for now lets forget the recursion method , will be using the loop instead;
-func (bst *newBStree) preorderTraversal() *newBStree {
+func (bt *newBStree) preorderTraversal() *newBStree {
 	// here will be using the stack
 	// root // left // right
-	if bst == nil {
+	if bt == nil {
 		return nil
 	}
-	stack := []*newBStree{bst}
+	stack := []*newBStree{bt}
 
 	if len(stack) > 0 {
 		curr := stack[len(stack)-1]
@@ -1346,17 +1346,17 @@ func (bst *newBStree) preorderTraversal() *newBStree {
 		}
 	}
 
-	return bst
+	return bt
 }
 
-func (bst *newBStree) inorderTraversal() *newBStree {
+func (bt *newBStree) inorderTraversal() *newBStree {
 	// left // root // right
-	if bst == nil {
+	if bt == nil {
 		return nil
 	}
 
 	// if is like yes or no, does not give much more than that, maybe we can say its uncle of bool
-	stack := []*newBStree{bst}
+	stack := []*newBStree{bt}
 
 	for len(stack) > 0 {
 		currNode := stack[len(stack)-1]
@@ -1370,17 +1370,17 @@ func (bst *newBStree) inorderTraversal() *newBStree {
 			stack = append(stack, currNode.Right)
 		}
 	}
-	return bst
+	return bt
 
 }
 
-func (bst *newBStree) postorderTraversal() *newBStree {
+func (bt *newBStree) postorderTraversal() *newBStree {
 	// left // right // root
-	if bst == nil {
+	if bt == nil {
 		return nil
 	}
 
-	stack := []*newBStree{bst}
+	stack := []*newBStree{bt}
 
 	for len(stack) > 0 {
 		currNode := stack[len(stack)-1]
@@ -1394,19 +1394,19 @@ func (bst *newBStree) postorderTraversal() *newBStree {
 		}
 		fmt.Println(currNode.Val, "")
 	}
-	return bst
+	return bt
 
 }
 
 // queue and stack only deeps on where you are poping the element from;
 
-func (bst *newBStree) levelorderTraversal() *newBStree {
+func (bt *newBStree) levelorderTraversal() *newBStree {
 	// here will be using the queue
-	if bst == nil {
+	if bt == nil {
 		return nil
 	}
 
-	queue := []*newBStree{bst}
+	queue := []*newBStree{bt}
 
 	for len(queue) > 0 {
 		currNode := queue[0]
@@ -1420,9 +1420,162 @@ func (bst *newBStree) levelorderTraversal() *newBStree {
 			queue = append(queue, currNode.Right)
 		}
 	}
-	return bst
+	return bt
 
 }
 
 // that is fun and interesting things to implement in go;
 // next wanted to solve some problems in hash table, map, and graph;
+
+// now its time to look into the binary search tree, very interesting concepts
+// and cool to implement;
+
+type binaryTree struct {
+	Val   int
+	Left  *binaryTree
+	Right *binaryTree
+}
+
+func (bst *binaryTree) createBinaryTree(val int) *binaryTree {
+	// binaryTree => val, left, right
+
+	// binary tree rule, left < root > right;
+	newNode := &binaryTree{Val: val}
+	if bst == nil {
+		return &binaryTree{Val: val}
+	}
+	curr := bst
+	// brain got stucked, haha
+	// insert at the left node tree of the root
+	for {
+		if curr.Val < val {
+			if curr.Left == nil {
+				curr.Left = newNode
+				break
+			}
+			curr = curr.Left
+		} else {
+			if curr.Right == nil {
+				curr.Right = newNode
+				break
+			}
+			curr = curr.Right
+		}
+
+	}
+
+	return bst
+}
+
+// need to complete this crud operation today;
+// lock in for next 1 hour, best time to code and analyse
+func (bst *binaryTree) updateBinaryTree(target, val int) *binaryTree {
+	// given it is the unqiue tree
+	if bst == nil {
+		return nil
+	}
+
+	// if target == rootNode, this is the root node update
+	if bst.Val == target {
+		bst.Val = val
+		return bst
+	}
+
+	// if target is below the root node;
+	// check if target is less or more than root, less, search left side. if not search right side
+
+	curr := bst
+	for {
+		if curr.Val == target {
+			curr.Val = val
+			break
+		}
+		if target < curr.Val {
+			curr = curr.Left
+		} else {
+			curr = curr.Right
+		}
+	}
+	return bst
+}
+
+// this is bit tricky then i thought
+// func (bst *binaryTree) deleteBinaryTree(target int) *binaryTree {
+// 	if bst == nil {
+// 		return nil // nothing to delete from here;
+// 	}
+// 	// how the delete works;
+// 	curr := bst
+
+// 	for {
+// 		if curr.Val == target {
+
+// 			// which means node to delete is being found
+
+// 		}
+
+// 		if curr.Val < target {
+// 			curr = curr.Left
+// 		} else {
+// 			curr = curr.Right
+// 		}
+// 	}
+
+// 	return nil
+// }
+
+// i know how does this code works, but got confused over something that does not make
+// sense to me, why only the left most child being called;
+func (bst *binaryTree) deleteBinaryTree(target int) *binaryTree {
+	var parent *binaryTree
+	curr := bst
+
+	for curr != nil && curr.Val != target {
+		parent = curr
+		if target < curr.Val {
+			curr = curr.Left
+		} else {
+			curr = curr.Right
+		}
+	}
+	// as soon the target has been found, it will jump out of the loop
+	if curr == nil {
+		return bst // that means, target is not found
+	}
+
+	if curr.Left != nil && curr.Right != nil {
+		succParent := curr
+		succ := curr.Right
+		if succ.Left != nil {
+			succParent = succ
+			succ = succ.Left
+		}
+		curr.Val = succ.Val
+		curr = succ
+		parent = succParent
+	}
+
+	var child *binaryTree
+
+	if curr.Left != nil {
+		child = curr.Left
+	} else {
+		child = curr.Right
+	}
+
+	if parent == nil {
+		return child
+	}
+
+	if parent.Left == curr {
+		parent.Left = child
+	} else {
+		parent.Right = child
+	}
+	return bst
+}
+
+// rotation types for the balanced binary tree, right now it does not take into that account;
+// then comes recursions for the tree
+
+// need to have recursion now;
