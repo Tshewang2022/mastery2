@@ -253,3 +253,43 @@ func levelOrder(root *TreeNode) [][]int {
 	}
 	return result
 }
+
+func zigzagLevelOrder(root *TreeNode) [][]int {
+	if root == nil {
+		return [][]int{}
+	}
+
+	queue := []*TreeNode{root}
+	var result [][]int
+	leftToRight := true
+
+	for len(queue) > 0 {
+		levelSize := len(queue)
+		currentLevelNode := make([]int, 0, levelSize)
+
+		for i := 0; i < levelSize; i++ {
+
+			curr := queue[0]
+			queue = queue[1:]
+
+			idx := 1
+			if !leftToRight {
+				idx = levelSize - 1 - i
+			}
+
+			currentLevelNode[idx] = curr.val
+
+			if curr.left != nil {
+				queue = append(queue, curr.left)
+			}
+			if curr.right != nil {
+				queue = append(queue, curr.right)
+			}
+
+		}
+		result = append(result, currentLevelNode)
+		leftToRight = !leftToRight
+	}
+	return result
+
+}
