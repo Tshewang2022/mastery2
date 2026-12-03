@@ -1579,3 +1579,43 @@ func (bst *binaryTree) deleteBinaryTree(target int) *binaryTree {
 // then comes recursions for the tree
 
 // need to have recursion now;
+// recursion works on the stack call, now my questions is how can we combine this two into one
+// and make it work
+// the element and ability to combine small piece to solve bigger problems is what
+// makes fun and interesting in computer science
+
+// traversal methods using recursions seems be easy
+// what are we trying to traverse; okay lets say tree
+func recursInorderTree(root *binaryTree) {
+	if root == nil {
+		return
+	}
+
+	recursInorderTree(root.Left)
+	fmt.Println(root.Val, "")
+	recursInorderTree(root.Right)
+}
+
+func recursPreOrderTree(root *binaryTree) {
+	if root == nil {
+		return
+	}
+
+	fmt.Println(root.Val, "")
+	recursPreOrderTree(root.Left)
+	recursPreOrderTree(root.Right)
+}
+
+func recursPostOrderTree(root *binaryTree) {
+	if root == nil {
+		return
+	}
+
+	recursPostOrderTree(root.Left)
+	recursPostOrderTree(root.Right)
+	fmt.Println(root.Val, "")
+}
+
+// okay now, its time to combine the ideas from small pieces that i have learned and
+// put into the good use
+

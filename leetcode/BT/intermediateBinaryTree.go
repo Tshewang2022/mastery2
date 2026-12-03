@@ -116,11 +116,140 @@ func isValidBST(root *TreeNode) bool {
 
 // how to make every minute count
 // what it takes be a champion and winner
-func recoverTree(root *TreeNode) {
-	// values of exactly two nodes of the tree were swapped by mistake, recover the tree without
-	// changing its structure
+// checking what if this works out from now on
+// got lost on the curosity and wasted all my thoughts on that
+// now back to the work
 
-}
+// func recoverTree(root *TreeNode) {
+// 	// general rule here is, that, left < root  < right
+// 	if root == nil {
+// 		return
+// 	}
+// 	// have to use inorder traversal for this;
+// 	var stack []*TreeNode
+// 	var nodes []*TreeNode
+// 	curr := root
+
+// 	// messed up logic here; cannot mess up here;
+// 	// i thought i understand it, but not, i did not understand it
+// 	for curr != nil || len(stack) > 0 {
+// 		// needed to follow the sepecific rule here;
+
+// 		for curr != nil {
+// 			stack = append(stack, curr)
+// 			curr = curr.left
+// 		}
+// 		curr = stack[len(stack)-1]
+// 		stack = stack[:len(stack)-1]
+
+// 		nodes = append(nodes, curr)
+// 		curr = curr.right
+// 	}
+
+// 	for i := 0; i < len(nodes)-1; i++ {
+// 		for j := i + 1; j < len(nodes); j++ {
+// 			if stack[i].val > stack[j].val {
+// 				// the swap the value
+// 				nodes[i].val, nodes[j].val = nodes[j].val, nodes[i].val
+// 			}
+// 		}
+// 	}
+// } // has time o(n*2) and space of o(n)
 
 // two leetcode every day from now on;
+// so how can we optimize this solutions
 
+// how would i approach o(n) time complexity
+
+func recoverTree(root *TreeNode) {
+	var first, second, prev *TreeNode
+	var stack []*TreeNode
+	curr := root
+
+	for curr != nil || len(stack) > 0 {
+		for curr != nil {
+			stack = append(stack, curr)
+			curr = curr.left
+		}
+
+		curr = stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+
+		if prev != nil && prev.val > curr.val {
+			if first == nil {
+				first = prev
+			}
+			second = curr
+		}
+
+		prev = curr
+	}
+
+	if first != nil && second != nil {
+		first.val, second.val = second.val, first.val
+	}
+}
+
+// func levelOrder(root *TreeNode) [][]int {
+// 	// given the root of binary tree, return the lever order traversal of its nodes values
+// 	// output: [[3], [9,20], [15,7]]
+// 	if root == nil {
+// 		return nil
+// 	}
+
+// 	queue := []*TreeNode{root}
+
+// 	for len(queue) > 0 {
+// 		curr := queue[0]
+// 		queue = queue[1:]
+
+// 		// how can we keep track of this level, if same level, directly put into in 2d array
+// 		// this will not work,
+// 		for curr != nil {
+// 			// level++;  this will work
+// 			// for the second level it will work, but for the deeper level, what is required
+// 			// and what solution is there;
+// 			if curr.left != nil {
+// 				queue = append(queue, curr.left)
+// 			}
+
+// 			if curr.right != nil {
+// 				queue = append(queue, curr.right)
+// 			}
+// 			// level++;
+// 			// how can we keep track of the child node, that belong to same height,
+// 		}
+// 	}
+// }
+
+// very interesting solutions and seems like fun to me; just like a puzzle
+func levelOrder(root *TreeNode) [][]int {
+	// that is very interesting and brilliant
+	if root == nil {
+		return [][]int{}
+	}
+
+	var result [][]int
+	queue := []*TreeNode{root}
+
+	for len(queue) > 0 {
+		levelSize := len(queue)
+		currentLevel := make([]int, 0, levelSize)
+
+		for i := 0; i < levelSize; i++ {
+			curr := queue[0]
+			queue = queue[1:]
+
+			currentLevel = append(currentLevel, curr.val)
+
+			if curr.left != nil {
+				queue = append(queue, curr.left)
+			}
+			if curr.right != nil {
+				queue = append(queue, curr.right)
+			}
+		}
+		result = append(result, currentLevel)
+	}
+	return result
+}
