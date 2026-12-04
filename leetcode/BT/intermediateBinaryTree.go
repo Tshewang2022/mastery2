@@ -293,3 +293,65 @@ func zigzagLevelOrder(root *TreeNode) [][]int {
 	return result
 
 }
+
+// func buildTree(preorder []int, inorder []int) *TreeNode {
+
+// 	// so the main root of the entire come from the preorder
+// 	// root-> left->right
+// 	// so now find the root from inside the inorder, everything to the left
+// 	// belong the left sub tree, and everything to the right belong to the right subtree
+
+// 	root := []*TreeNode{}
+// 	// now find it recursivly;
+// 	if len(preorder) == 0 || len(inorder) == 0 {
+// 		return nil
+// 	}
+
+// 	for i := 0; i < len(preorder)-1; i++ {
+// 		root = append(root.val, preorder[i])
+
+// 	}
+
+// }
+
+func buildTree(preorder []int, inorder []int) *TreeNode {
+	if len(preorder) == 0 {
+		return nil
+	}
+	root := &TreeNode{val: preorder[0]}
+	stack := []*TreeNode{root}
+	idx := 0
+
+	// what am i lacking?? and on what i need to improve onnnnnnn
+	// seems like i am not paying much attention to the detail
+	// seems like i dont get concepts 100 percent right
+
+	for i := 1; i < len(preorder); i++ {
+		currVal := preorder[i]
+		node := stack[len(stack)-1]
+
+		if node.val != inorder[idx] {
+			node.left = &TreeNode{val: currVal}
+			stack = append(stack, node.left)
+		} else {
+			for len(stack) > 0 && stack[len(stack)-1].val == inorder[idx] {
+				node = stack[len(stack)-1]
+				stack = stack[:len(stack)-1]
+				idx++
+			}
+			node.right = &TreeNode{val: currVal}
+			stack = append(stack, node.right)
+		}
+
+	}
+	return root
+
+}
+
+func levelOrderBottom(root *TreeNode) [][]int {
+	if root == nil {
+		return [][]int{}
+	}
+	
+
+}
