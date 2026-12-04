@@ -352,6 +352,16 @@ func levelOrderBottom(root *TreeNode) [][]int {
 	if root == nil {
 		return [][]int{}
 	}
-	
+
+	// its all about managing the state of the functions using
+	// queue and stack
+	stack := []*TreeNode{root}
+	var tree [][]int
+
+	for len(stack) > 0 {
+
+	}
+
+	return tree
 
 }
