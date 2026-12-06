@@ -19,15 +19,15 @@ type BTree struct {
 // insert node at the b tree is combined from
 // splitting the node, and merging them
 
-func (tree *BTree) Insert(k int) {
+func (tree *BTree) Insert(val int) {
 
 	newNode := &BTreeNode{
 		keys:     make([]int, 0, 2*tree.t-1),
-		children: make([]*BTreeNode, 0, 2*tree.t-1),
+		children: make([]*BTreeNode, 0, 2*tree.t),
 		leaf:     true,
 	}
 	if tree.root == nil {
-		newNode.keys = append(newNode.keys, k)
+		newNode.keys = append(newNode.keys, val)
 		tree.root = newNode
 	}
 
@@ -38,16 +38,17 @@ func (tree *BTree) Insert(k int) {
 
 		i := 0
 
-		if newNode.keys[0] < k {
+		if newNode.keys[0] < val {
 			i++
 		}
 
-		newNode.children[i].insertNonFull(k, tree.t)
+		newNode.children[i].insertNonFull(val, tree.t)
 		tree.root = newNode
 		return
 	}
 
 	// root is not full, insert directly
+	tree.root.insertNonFull(val, tree.t)
 
 }
 
