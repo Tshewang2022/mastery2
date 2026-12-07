@@ -93,6 +93,7 @@ func (tree *BTree) Insert(k int) {
 func (n *BTreeNode) insertNonFull(k int, t int) {
 	i := len(n.keys) - 1
 
+	// this is the leaf cases
 	if n.leaf {
 		n.keys = append(n.keys, 0) // make room
 		for i >= 0 && n.keys[i] > k {
@@ -103,6 +104,7 @@ func (n *BTreeNode) insertNonFull(k int, t int) {
 		return
 	}
 
+	// and this is the non leaf cases
 	// Find the child to descend into.
 	for i >= 0 && n.keys[i] > k {
 		i--
