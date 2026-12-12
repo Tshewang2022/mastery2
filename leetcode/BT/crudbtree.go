@@ -55,4 +55,12 @@ func (tree *btree) insertNodeBtree(k int) *BTreeNode {
 
 func (tree *BTreeNode) splitChild(i int, fullTree *BTreeNode, t int) {
 	// now can we split the child node;
+	x := newNode(t, fullTree.leaf)
+
+	x.keys = append(x.keys, fullTree.keys[t:]...)
+	// need to split the keys
+	median := fullTree.keys[t-1]
+
+	
+
 }
