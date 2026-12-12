@@ -90,6 +90,7 @@ func (tree *BTreeNode) insertNotFull(k int, t int) *BTreeNode {
 	tree.childPtr[i].insertNotFull(k, t)
 	return tree
 }
+
 func (tree *BTreeNode) splitChildNode(i int, fullTree *BTreeNode, t int) {
 	// now can we split the child node;
 	x := newNode(t, fullTree.leaf)
@@ -123,3 +124,31 @@ func (tree *BTreeNode) splitChildNode(i int, fullTree *BTreeNode, t int) {
 }
 
 // no double tasking
+// deleting the node,
+// 1. if target inside the leaft node
+// 2. if the tager inside the internal node
+// very interestin approach to the problems
+
+// needed to come up with the clever idea to code, if not i am getting result i expected
+
+func (tree *BTreeNode) deleteNode(targetKey int) {
+	//	need to search from the root node;
+	// delete from the root node
+	// delete from the leaf node
+	// delete from the inside the internal node
+	if
+}
+
+func (tr*BTree) Delete(k int){
+	if tr.root == nil {
+		return
+	}
+	tr.delete(tr.root, k)
+	if len(tr.root.keys) == 0 && !tr.root.leaf {
+		tr.root = tr.root.childPtr[0]
+	}
+}
+
+func mergeNode() {
+
+}

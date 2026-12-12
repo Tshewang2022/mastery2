@@ -204,4 +204,3 @@ func main() {
 	fmt.Println("search 99:", tree.Search(99))
 }
 
-// needed to come up with the clever idea to code, if not i am getting result i expected
