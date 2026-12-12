@@ -34,6 +34,10 @@ func (b *btree) insert(val int) {
 
 }
 
+func (tree *btreeNode) splitChildNode() {
+
+}
+
 func (tree *btreeNode) notFullInsert(val, t int) {
 	// have to compare is with already inserted value, if val is less keys[i]
 	// then swap the place
