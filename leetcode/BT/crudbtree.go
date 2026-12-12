@@ -46,14 +46,51 @@ func (tree *btree) insertNodeBtree(k int) *BTreeNode {
 		// then do the split
 		s.splitChildNode(0, tree.root, tree.root.t)
 
+		i := 0
+		if s.keys[0] < k {
+			i++
+		}
+		s.childPtr[i].insertNotFull(k, tree.root.t)
+		tree.root = s
 	}
 
 	// if the root is not full, but not empty
 	// edges cases/conditions
-	insertNotFull()
+	return tree.root.insertNotFull(k, tree.root.t)
 }
 
-func (tree *BTreeNode) splitChild(i int, fullTree *BTreeNode, t int) {
+func (tree *BTreeNode) insertNotFull(k int, t int) *BTreeNode {
+	// find out the length
+	i := len(tree.keys) - 1
+
+	// if it is the leaf case
+	if tree.leaf {
+		tree.keys = append(tree.keys, 0) // new slice
+		for i >= 0 && tree.keys[i] > k {
+			tree.keys[i+1] = tree.keys[i]
+			i--
+		}
+		tree.keys[i+1] = k
+
+	}
+
+	// for the non leaf case, internal nodes;
+	for i >= 0 && tree.keys[i] > k {
+		i++
+	}
+	i--
+
+	// if the internal node is full
+	if len(tree.childPtr[i].keys) == 2*t-1 {
+		tree.splitChildNode(i, tree.childPtr[i], t)
+		if tree.keys[i] < k {
+			i++
+		}
+	}
+	tree.childPtr[i].insertNotFull(k, t)
+	return tree
+}
+func (tree *BTreeNode) splitChildNode(i int, fullTree *BTreeNode, t int) {
 	// now can we split the child node;
 	x := newNode(t, fullTree.leaf)
 
@@ -61,6 +98,28 @@ func (tree *BTreeNode) splitChild(i int, fullTree *BTreeNode, t int) {
 	// need to split the keys
 	median := fullTree.keys[t-1]
 
-	
+	// need to take into two account, child pointer, and the keys
+
+	if !fullTree.leaf { // is not a leaf node
+		x.childPtr = append(x.childPtr, fullTree.childPtr[t:]...)
+		for j := t; j < len(fullTree.childPtr); j++ {
+			fullTree.childPtr[j] = nil
+		}
+		fullTree.childPtr = fullTree.childPtr[:t]
+	}
+
+	fullTree.keys = fullTree.keys[:t-1]
+
+	// now where to insert this x node in the tree node
+	tree.childPtr = append(tree.childPtr, nil) // why is this given nil
+	copy(tree.childPtr[i+2:], tree.childPtr[i+1:])
+	tree.childPtr[i+1] = x
+
+	// and where to take median, which it should pass to the parent node
+	tree.keys = append(tree.keys, 0)
+	copy(tree.keys[i+1:], tree.keys[i:])
+	tree.keys[i] = median
 
 }
+
+// no double tasking

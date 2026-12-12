@@ -124,7 +124,7 @@ func (n *BTreeNode) insertNonFull(k int, t int) {
 // splitChild splits the full child y = n.children[i] into two nodes
 // and moves y's median key up into n at index i.
 func (n *BTreeNode) splitChild(i int, y *BTreeNode, t int) {
-	z := newNode(t, y.leaf) // 
+	z := newNode(t, y.leaf) //
 
 	// z takes the upper t-1 keys of y.
 	z.keys = append(z.keys, y.keys[t:]...)
