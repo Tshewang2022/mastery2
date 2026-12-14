@@ -8,7 +8,7 @@ package main
 type BTreeNode struct {
 	keys     []int
 	leaf     bool
-	t        int // number of nodes it can have in the single node
+	t        int // min degree of the tree
 	childPtr []*BTreeNode
 }
 
@@ -133,20 +133,30 @@ func (tree *BTreeNode) splitChildNode(i int, fullTree *BTreeNode, t int) {
 
 func (tree *BTreeNode) deleteNode(targetKey int) {
 	//	need to search from the root node;
-	// delete from the root node
-	// delete from the leaf node
-	// delete from the inside the internal node
-	if
+	// if tree.root == nil {
+	// 	return
+	// }
+
+	// search + delete, staring from the root
+	// tree.deleteFrom(tree.root, targetKey)
+
+	// delete from the root node; the root may have lost its last key in a merge
+	// if len(tree.root.key) == 0 && !tree.root.leaf
 }
 
-func (tr*BTree) Delete(k int){
-	if tr.root == nil {
-		return
-	}
-	tr.delete(tr.root, k)
-	if len(tr.root.keys) == 0 && !tr.root.leaf {
-		tr.root = tr.root.childPtr[0]
-	}
+func (tr *BTree) Delete(k int) {
+	// if tr.root == nil {
+	// 	return // no node to delete // lock in, if you want something greater in life
+	// }
+	// tr.delete(tr.root, k)
+	// if len(tr.root.keys) == 0 && !tr.root.leaf {
+	// 	tr.root = tr.root.childPtr[0]
+	// }
+}
+
+// do i have the ability to focus on what most important and required;
+func (bt *BTree) delete(target int) {
+
 }
 
 func mergeNode() {
