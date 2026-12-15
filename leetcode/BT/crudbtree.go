@@ -162,3 +162,5 @@ func (bt *BTree) delete(target int) {
 func mergeNode() {
 
 }
+
+

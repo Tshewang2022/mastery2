@@ -1,4 +1,4 @@
-package main
+package updatenode
 
 import "github.com/btree/node"
 

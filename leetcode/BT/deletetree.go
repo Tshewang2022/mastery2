@@ -10,14 +10,14 @@ type b2Node struct {
 	leaf     bool
 }
 
-type b2tree struct {
+type B2tree struct {
 	root *b2Node
 	t    int // this will be min degree of the tree
 }
 
 // DELETE OPERATIONS
 
-func (bt *b2tree) deleteNode(target int) {
+func (bt *B2tree) deleteNode(target int) {
 	if bt.root == nil {
 		return // if tree == emptys
 	}
@@ -31,7 +31,7 @@ func (bt *b2tree) deleteNode(target int) {
 	}
 }
 
-func (bt *b2tree) deleteFrom(n *b2Node, k int) {
+func (bt *B2tree) deleteFrom(n *b2Node, k int) {
 	// search
 	i, found := slices.BinarySearch(n.keys, k) // how can we implement this bst
 	if found {
@@ -56,11 +56,11 @@ func (bt *b2tree) deleteFrom(n *b2Node, k int) {
 	bt.deleteFrom(n.children[i], k)
 }
 
-func (tree *b2tree) deleteFromLeaf(n *b2Node, i int) {
+func (tree *B2tree) deleteFromLeaf(n *b2Node, i int) {
 	n.keys = slices.Delete(n.keys, i, i+1)
 }
 
-func (tree *b2tree) deleteFromInternal(n *b2Node, i int) {
+func (tree *B2tree) deleteFromInternal(n *b2Node, i int) {
 	k := n.keys[i]
 
 	left, right := n.children[i], n.children[i+1]
@@ -86,7 +86,7 @@ func (tree *b2tree) deleteFromInternal(n *b2Node, i int) {
 }
 
 // how can we sandbox the idea and test it out
-func (tree *b2tree) fillChild(n *b2Node, i int) int {
+func (tree *B2tree) fillChild(n *b2Node, i int) int {
 	switch {
 	case i > 0 && len(n.children[i-1].keys) >= tree.t:
 		borrowFromLeft(n, i)
@@ -102,7 +102,7 @@ func (tree *b2tree) fillChild(n *b2Node, i int) int {
 	return i
 }
 
-func (tree *b2tree) mergeNode(parent *b2Node, i int) {
+func (tree *B2tree) mergeNode(parent *b2Node, i int) {
 	// how is this child and siblings concepts
 	child, sib := parent.children[i], parent.children[i+1]
 
@@ -160,3 +160,7 @@ func minKey(n *b2Node) int {
 	}
 	return n.keys[0]
 }
+
+// let that sink in //  common sense + logic + books
+
+// update a node, it should be much more simple than this
