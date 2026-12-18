@@ -8,13 +8,13 @@ type BplusNode struct {
 }
 
 type BplusTree struct {
-	root *BplusNode
-	m    int // this will be max child node it can have for internal node
+	Root *BplusNode
+	M    int // this will be max child node it can have for internal node
 }
 
 func NewBPTree(m int) *BplusTree {
 	if m < 3 {
 		panic("order m must be >=3")
 	}
-	return &BplusTree{m:m}
+	return &BplusTree{M: m}
 }
